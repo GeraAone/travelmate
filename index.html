@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelMate — спланируйте поездку в одном окне</title>
+  <meta name="description" content="Демо веб-сервиса TravelMate: подбор поездки, конструктор маршрута, бюджет, чек-лист и программа лояльности.">
+  <link rel="icon" href="assets/favicon.svg?v=9" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <a class="skip" href="#app">К содержимому</a>
+
+  <header class="topbar">
+    <div class="topbar__in">
+      <a class="brand" href="#/" aria-label="TravelMate, на главную">
+        <img src="assets/logo.svg?v=9" alt="" width="34" height="34">
+        <span>TravelMate</span>
+      </a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="#/" data-nav="home">Главная</a>
+        <a href="#/trips" data-nav="trips">Мои поездки</a>
+        <a href="#/bonus" data-nav="bonus">Бонусы</a>
+        <a href="#/profile" data-nav="profile">Профиль</a>
+      </nav>
+      <div class="topbar__right">
+        <a class="points-chip" href="#/bonus" id="pointsChip" aria-label="Баланс баллов">
+          <span class="coin" aria-hidden="true"></span>
+          <b id="pointsValue">0</b>
+        </a>
+        <button class="btn btn--primary btn--sm" type="button" data-action="new-trip">Новая поездка</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="footer__in">
+      <div class="brand brand--footer">
+        <img src="assets/logo.svg?v=9" alt="" width="28" height="28">
+        <span>TravelMate</span>
+      </div>
+      <p>Демо учебного проекта. Цены примерные, билеты и жильё не бронируются, данные хранятся только в вашем браузере.</p>
+      <div class="footer__links">
+        <button type="button" class="link" data-action="credits">Источники фото</button>
+        <button type="button" class="link" data-action="reset">Сбросить демо</button>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Меню">
+    <a href="#/" data-nav="home"><span aria-hidden="true">🧭</span>Главная</a>
+    <a href="#/trips" data-nav="trips"><span aria-hidden="true">🧳</span>Поездки</a>
+    <a href="#/bonus" data-nav="bonus"><span aria-hidden="true">🪙</span>Бонусы</a>
+    <a href="#/profile" data-nav="profile"><span aria-hidden="true">🙂</span>Профиль</a>
+  </nav>
+
+  <aside class="guide" id="guide" aria-label="Демо-сценарий"></aside>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/photos.js?v=9" defer></script>
+  <script src="js/data.js?v=9" defer></script>
+  <script src="js/app.js?v=9" defer></script>
+</body>
+</html>
